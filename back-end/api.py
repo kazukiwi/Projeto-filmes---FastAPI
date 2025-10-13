@@ -20,3 +20,17 @@ def home():
     return {
         "Mensagem": "Bem vindo ao Gerenciador de Filme! 🎬"
     }
+
+@app.get("/filmes/catalogo")
+def catalogo():
+    filmes = listar_filmes()
+    lista = []
+    for filme in filmes:
+        lista.append({
+            "id": filme[0], 
+            "titulo": filme[1], 
+            "genero": filme[2], 
+            "ano": filme[3], 
+            "avaliacao": filme[4]
+        })
+    return {"filmes": lista}
