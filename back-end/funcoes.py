@@ -94,4 +94,3 @@ def deletar_filme(id_filme):
         finally:
             cursor.close()
             conexao.close()
-deletar_filme(1)
