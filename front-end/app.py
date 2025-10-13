@@ -7,7 +7,7 @@ st.title("Harimovie 🎥")
 API_URL = "http://127.0.0.1:8000"
 
 #Menu lateral sidebar
-menu = st.sidebar.radio("Navegação", ["Catalogo"])
+menu = st.sidebar.radio("Navegação", ["Catalogo", "Criar"])
 
 if menu == "Catalogo":
     st.subheader("Todos os filmes disponíveis 🎞")
@@ -22,3 +22,6 @@ if menu == "Catalogo":
             st.info("Nenhum filme cadastrado")
     else:
         st.error("Erro ao conectar na API")
+
+if menu == "Criar":
+    st.subheader("Adicionar filme a lista de filmes disponíveis")
