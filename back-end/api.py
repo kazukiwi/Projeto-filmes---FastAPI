@@ -48,3 +48,11 @@ def atualizar_filme(id_filme:int, novo_titulo:str, novo_genero: str, novo_ano: i
         return {"mensagem": "Filme atualizado com sucesso! ✅"}
     else:
         return {"mensagem": "Filme não encontrado! ❌"}
+    
+@app.delete("/filme/deletar/{id_filme}")
+def deletar_filmes(id_filme:int):
+    filme = deletar_filme(id_filme)
+    if not filme:
+        return {"mensagem": "Filme deletado com sucesso! ✅"}
+    else:
+        return {"mensagem": "Erro ao deletar o filme! ❌"}

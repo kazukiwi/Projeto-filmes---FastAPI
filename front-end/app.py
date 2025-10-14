@@ -7,7 +7,7 @@ st.title("Harimovie 🎥")
 API_URL = "http://127.0.0.1:8000"
 
 #Menu lateral sidebar
-menu = st.sidebar.radio("Navegação", ["Catalogo", "Adicionar filme", "Atualizar filme"])
+menu = st.sidebar.radio("Navegação", ["Catalogo", "Adicionar filme", "Atualizar filme", "Deletar filme"])
 
 if menu == "Catalogo":
     st.subheader("Todos os filmes disponíveis 🎞")
@@ -68,3 +68,18 @@ elif menu == "Atualizar filme":
                 st.success("Filme cadastrado com sucesso! ✅")
         else:
             st.error(f"Erro ao atualizar o filme {titulo_novo}! ❌")
+
+elif menu == "Deletar filme":
+    st.subheader("Deletar filme na lista de filmes disponíveis")
+    id_filme = st.number_input("ID do filme", min_value=1, max_value=1000, step=1)
+
+    if st.button("Deletar filme"):
+        response = requests.delete(f"{API_URL}/filmes/deletar/{id_filme}")
+        if response.status_code == 200:
+            params = response.json()
+            if "erro" in params:
+                st.warning(params["erro"])
+            else:
+                st.success("Filme deletado com sucesso! ✅")
+        else:
+            st.error("Erro ao deletar o filme")
