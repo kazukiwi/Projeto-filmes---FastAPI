@@ -19,7 +19,6 @@ def criar_tabela():
         finally:
             cursor.close()
             conexao.close()
-criar_tabela()
 
 def criar_filme(titulo, genero, ano, avaliacao):
     conexao, cursor = conectar()
@@ -51,13 +50,13 @@ def listar_filmes():
             cursor.close()
             conexao.close()
 
-def atualizar_filmes(id_filme, nova_avaliacao):
+def atualizar_filmes(id_filme, novo_titulo, novo_genero, novo_ano, nova_avaliacao):
     conexao, cursor = conectar()
     if conexao:
         try:
             cursor.execute(
-                "UPDATE movies SET avaliacao = %s WHERE id = %s", 
-            (nova_avaliacao, id_filme)
+                "UPDATE movies SET titulo = %s, genero = %s, ano = %s, avaliacao = %s WHERE id = %s", 
+            (novo_titulo, novo_genero, novo_ano, nova_avaliacao, id_filme)
             )
             conexao.commit()
         except Exception as erro:
@@ -91,6 +90,21 @@ def deletar_filme(id_filme):
             conexao.commit()
         except Exception as erro:
             print(f"Erro ao deletar um filme: {erro}")
+        finally:
+            cursor.close()
+            conexao.close()
+
+def buscar_filme(id_filme):
+    conexao, cursor = conectar()
+    if conexao:  
+        try:
+            cursor.execute("""
+        SELECT * FROM movies WHERE id = %s
+        """, (id_filme,))
+            return cursor.fetchone()
+        except Exception as erro:
+            print(f"Erro ao buscar o filme: {erro}")
+            return {}
         finally:
             cursor.close()
             conexao.close()

@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from funcoes import criar_filme, atualizar_filmes, listar_filmes, deletar_filme
+from funcoes import criar_filme, atualizar_filmes, listar_filmes, deletar_filme, buscar_filme
 
 #Rodar fastapi = python -m uvicorn api:app --reload
 
@@ -39,3 +39,12 @@ def catalogo():
 def adicionar_filme(titulo: str, genero: str, ano: int, avaliacao: float):
     criar_filme(titulo, genero, ano, avaliacao)
     return {"mensagem": "Filme adicionado com sucesso!"}
+
+@app.put("/filmes/atualizar/{id_filme}")
+def atualizar_filme(id_filme:int, novo_titulo:str, novo_genero: str, novo_ano: int, nova_avaliacao: float):
+    filme = buscar_filme(id_filme)
+    if filme:
+        atualizar_filmes(id_filme, novo_titulo, novo_genero, novo_ano, nova_avaliacao)
+        return {"mensagem": "Filme atualizado com sucesso! ✅"}
+    else:
+        return {"mensagem": "Filme não encontrado! ❌"}
